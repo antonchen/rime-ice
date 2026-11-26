@@ -23,9 +23,7 @@
 #
 # 此行之后不能写注释
 
-噷	hm
-呣	m
-呒	m
+确认	quer	1000
 
 有	u	3
 又	u	2
@@ -57,8 +55,5 @@ TODO	todo
 Dota	dota
 main	main
 Amazon	amazon
-NASA	nasa
 gone	gone
-Go程	gocheng
 code	code
-SOHO	soho

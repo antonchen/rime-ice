@@ -25,18 +25,17 @@ switches:
   - name: ascii_mode
     states: [ 中, Ａ ]
   - name: ascii_punct  # 中英标点
-    states: [ ¥, $ ]
+    # states: [ ¥, $ ]
   - name: traditionalization
     states: [ 简, 繁 ]
   - name: emoji
     states: [ 💀, 😄 ]
-    reset: 1
+    reset: 0
   - name: full_shape
     states: [ 半角, 全角 ]
   - name: search_single_char  # search.lua 的功能开关，辅码查词时是否单字优先
     states: [正常, 单字]
     abbrev: [词, 单]
-
 
 # 输入引擎
 engine:
@@ -126,29 +125,47 @@ long_word_filter:
 # （匹配的是编码，不是单词）
 reduce_english_filter:
   mode: custom  # all | custom | none
-  idx: 2        # 降低到第 idx 个位置
+  idx: 9        # 降低到第 idx 个位置
   # 自定义的单词列表，示例列表没有降低部分常用单词，如 and cat mail Mac but bad shit ……
   words: [
-    aid, ann,
-    bail, bait, bam, band, bans, bat, bay, bend, bent, benz, bib, bid, bien, biz, boc, bop, bos, bud, buf, bus, bach, bench, bush, bog,
-    cab, cad, cain, cam, cans, cap, cef, chad, chan, chap, chef, cher, chew, chic, chime, chin, chip, chit, coup, cum, cunt, cur, couch,
-    dab, dag, dal, dam, dent, dew, dial, diet, dim, din, dip, dis, dit, doug, dub, dug, dunn, don,
-    fab, fax, fob, fog, foul, fur, fend,
+    # A
+    aid, ak, ann, as,
+    # B
+    bach, bail, bait, bam, band, bans, bat, bay, bench, bend, bent, benz, bib, bid, bien, biz, bluetooth (bt), boc, bog, bop, bos, bud, buf, bus, bush, but, buy, bug,
+    # C
+    cab, cad, cain, cam, cans, cap, cas, cd, cef, chad, chan, chap, chef, cher, chew, chic, chime, chin, chip, chit, cn, couch, coup, cs, cum, cunt, cur, chaos,
+    # D
+    dab, dad, dag, dal, dam, day, dent, dew, dial, diet, dim, din, dip, dis, dit, dj, don, doug, dub, dug, dunn,
+    # F
+    fab, fax, fend, fob, fog, foul, fur,
+    # G
     gag, gail, gain, gal, gam, gaol, ged, gel, ger, guam, gus, gut,
-    hail, ham, hank, hans, hat, hay, heil, heir, hem, hep, hex, hud, hum, hung, hunk, hut, hush,
-    jim, jug,
-    kat,
-    lab, lad, lag, laid, lam, laos, lap, lat, lax, lay, led, leg, lex, liam, lib, lichen, lid, lied, lien, lies, linn, lip, lit, liz, lob, lug, lund, lung, lux, lash, loch, lush,
-    mag, maid, mann, mar, mat, med, mel, mend, mens, ment, mil, mins, mint, mob, moc, mop, mos, mot, mud, mug, mum, mesh,
-    nap, nat, nay, neil, nib, nip, noun, nous, nun, nut, nail, nash,
-    pac, paid, pail, pain, pair, pak, pal, pam, pans, pant, pap, par, pat, paw, pax, pens, pic, pier, pies, pins, pint, pit, pix, pod, pop, pos, posh, pot, pour, pow, pub, pinch, pouch,
-    rand, rant, rent, rep, res, ret, rex, rib, rid, rig, rim, rub, rug, rum, runc, runs, ranch,
-    sac, sail, sal, sam, sans, sap, saw, sax, sew, sham, shaw, shin, sig, sin, sip, sis, suit, sung, suns, sup, sur, sus,
-    tad, tail, taj, tar, tax, tec, ted, tel, ter, tex, tic, tied, tier, ties, tim, tin, tit, tour, tout, tum,
-    wag, wand, womens, wap, wax, weir, won, went,
-    yan, yen,
-    zach,
-    my, mt, dj, as, js, cs, ak, ps, cd, cn, hk, bt, pk, ml  # 一些由算法转写的大写单词编码，会影响简拼（全拼专有）
+    # H
+    hail, ham, hank, hans, hat, hay, heil, heir, hem, hep, hex, hk, hud, hum, hung, hunk, hush, hut,
+    # J
+    jim, js, jug,
+    # K
+    kat, key,
+    # L
+    lab, lad, lag, laid, lam, laos, lap, lash, lat, lax, lay, led, leg, lex, liam, lib, lichen, lid, lied, lien, lies, linn, lip, lit, liz, lob, loch, lug, lund, lung, lush, lux,
+    # M
+    mag, maid, mann, mar, mat, med, mel, mend, mens, ment, mil, mins, mint, ml, mob, moc, mop, mos, mot, mt, mud, mug, mum, mesh, my, mail,
+    # N
+    nail, nap, nash, nat, nay, neil, nib, nip, noun, nous, nun, nut,
+    # P
+    pac, paid, pail, pain, pair, pak, pal, pam, pans, pant, pap, par, pat, paw, pax, pens, pic, pier, pies, pinch, pins, pint, pit, pix, pk, pod, pop, pos, posh, pot, pouch, pour, pow, ps, pub, put,
+    # R
+    ranch, rand, rant, rent, rep, res, ret, rex, rib, rid, rig, rim, rub, rug, rum, runc, runs,
+    # S
+    sac, sail, sal, sam, sans, sap, saw, sax, sew, sham, shaw, shin, sig, sin, sip, sis, suit, sung, suns, sup, sur, sus, ship, six,
+    # T
+    tad, tail, taj, tar, tax, tec, ted, tel, ter, tex, tic, tied, tier, ties, tim, tin, tit, tony, tour, tout, tum, tons,
+    # W
+    wag, wand, wap, wax, weir, went, womens, won,
+    # Y
+    yan, yen, yes, yum,
+    # Z
+    zach
   ]
 
 
@@ -189,7 +206,7 @@ melt_eng:
   dictionary: melt_eng     # 挂载词库 melt_eng.dict.yaml
   enable_sentence: false   # 禁止造句
   enable_user_dict: false  # 禁用用户词典
-  initial_quality: 1.1     # 初始权重
+  initial_quality: 0.8     # 初始权重
   comment_format:          # 自定义提示码
     - xform/.*//           # 清空提示码
 
